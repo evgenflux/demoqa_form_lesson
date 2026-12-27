@@ -1,34 +1,32 @@
 import com.codeborne.selenide.SelenideElement;
-import org.openqa.selenium.By;
-
 import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selectors.byName;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 
 public class PagePracticeForm {
-    private static final SelenideElement firstNamePlaceholder = $("#firstName");
-    private static final SelenideElement lastNamePlaceholder = $("#lastName");
-    private static final SelenideElement userEmailPlaceholder = $("#userEmail");
-    private static final SelenideElement genderSelectorMale = $("#gender-radio-1");
-    private static final SelenideElement genderSelectorFemale = $("#gender-radio-2");
-    private static final SelenideElement genderSelectorOther = $("#gender-radio-3");
-    private static final SelenideElement mobileNumberPlaceholder = $("#userNumber");
-    private static final SelenideElement dateOfBirthInput = $("#dateOfBirthInput");
-    private static final SelenideElement calendarDateOfBirth = $(".react-datepicker__month-container");
-    private static final SelenideElement monthOfBirthSelect = $(".react-datepicker__month-select");
-    private static final SelenideElement yearOfBirthSelect = $(".react-datepicker__year-select");
-    private static final SelenideElement subjectsInputPlaceholder = $("#subjectsInput");
-    private static final SelenideElement hobbiesCheckBoxSports = $("#hobbies-checkbox-1");
-    private static final SelenideElement hobbiesCheckBoxReading = $("#hobbies-checkbox-2");
-    private static final SelenideElement hobbiesCheckBoxMusic = $(byText("Music"));
-    private static final SelenideElement currentAddressPlaceholder = $("#currentAddress");
-    private static final SelenideElement stateCityWrapper = $("#stateCity-wrapper");
-    private static final SelenideElement selectState = $("#state");
-    private static final SelenideElement selectCity = $("#city");
-    private static final SelenideElement submitButton = $("#submit");
-    private static final SelenideElement modalContentWindow = $(".modal-content");
-    private static final SelenideElement exampleModelTittle = $("#example-modal-sizes-title-lg");
+    private final SelenideElement firstNameInput = $("#firstName");
+    private final SelenideElement lastNameInput = $("#lastName");
+    private final SelenideElement userEmailInput = $("#userEmail");
+    private final SelenideElement genderSelectorMale = $("#gender-radio-1");
+    private final SelenideElement genderSelectorFemale = $("#gender-radio-2");
+    private final SelenideElement genderSelectorOther = $("#gender-radio-3");
+    private final SelenideElement mobileNumberInput = $("#userNumber");
+    private final SelenideElement dateOfBirthInput = $("#dateOfBirthInput");
+    private final SelenideElement calendarDateOfBirth = $(".react-datepicker__month-container");
+    private final SelenideElement monthOfBirthSelect = $(".react-datepicker__month-select");
+    private final SelenideElement yearOfBirthSelect = $(".react-datepicker__year-select");
+    private final SelenideElement subjectsInput = $("#subjectsInput");
+    private final SelenideElement hobbiesCheckBoxSports = $("#hobbies-checkbox-1");
+    private final SelenideElement hobbiesCheckBoxReading = $("#hobbies-checkbox-2");
+    private final SelenideElement hobbiesCheckBoxMusic = $("#hobbies-checkbox-3");
+    private final SelenideElement currentAddressInput = $("#currentAddress");
+    private final SelenideElement stateCityWrapper = $("#stateCity-wrapper");
+    private final SelenideElement selectState = $("#state");
+    private final SelenideElement selectCity = $("#city");
+    private final SelenideElement submitButton = $("#submit");
+    private final SelenideElement modalContentWindow = $(".modal-content");
+    private final SelenideElement exampleModalTittle = $("#example-modal-sizes-title-lg");
+    private final SelenideElement modalBody = $(".modal-body");
 
 
     public void setRequiredElement(String name, String surname,String mobileNumber){
@@ -39,98 +37,91 @@ public class PagePracticeForm {
     }
 
 
-    public void checkValidResult(){
+    public void checkValidResult(String modalTittle, String... fields){
         modalContentWindow.shouldBe(visible);
-        exampleModelTittle.shouldHave(text("Thanks for submitting the form"));
+        exampleModalTittle.shouldHave(text(modalTittle));
+        for(String field : fields){
+            modalBody.shouldHave(text(field));
+        }
+    }
+
+    public void checkFormIsNotSubmitted(){
+        $("#userForm").shouldHave(cssClass("was-validated"));
     }
 
     public void checkInvalidResultName(){
+        checkFormIsNotSubmitted();
         $("#firstName:invalid").should(exist);
     }
 
     public void checkInvalidResultSurname(){
+        checkFormIsNotSubmitted();
         $("#lastName:invalid").should(exist);
     }
 
     public void checkInvalidResultMobileTelephone(){
+        checkFormIsNotSubmitted();
         $("#userNumber:invalid").should(exist);
     }
 
     public void checkInvalidResultGender(){
-        $("[name=gender]:invalid").should(exist);
-
-    }
+        checkFormIsNotSubmitted();
+        $("[name=gender]:invalid").should(exist);}
 
     public void setName(String name){
-        firstNamePlaceholder.setValue(name);
-    }
+        firstNameInput.setValue(name);}
 
     public void setSurname(String surname){
-        lastNamePlaceholder.setValue(surname);
-    }
+        lastNameInput.setValue(surname);}
 
     public void setGenderMale(){
-        genderSelectorMale.click();
-    }
+        genderSelectorMale.click();}
 
     public void setGenderFemale(){
-        genderSelectorFemale.click();
-    }
+        genderSelectorFemale.click();}
 
     public void setGenderSelectorOther(){
-        genderSelectorOther.click();
-    }
+        genderSelectorOther.click();}
 
     public void setMobileNumber(String mobileNumber){
-        mobileNumberPlaceholder.setValue(mobileNumber);
-    }
+        mobileNumberInput.setValue(mobileNumber);}
 
     public void setUserEmailPlaceholder(String email){
-        userEmailPlaceholder.setValue(email);
-    }
+        userEmailInput.setValue(email);}
 
-    public void setBirthday(){
+    public void setBirthday(String month,String year, String day){
         dateOfBirthInput.click();
-        monthOfBirthSelect.selectOption("January");
-        yearOfBirthSelect.selectOption("1992");
-        calendarDateOfBirth.$(byText("1")).click();
+        monthOfBirthSelect.shouldBe(visible);
+        monthOfBirthSelect.selectOption(month);
+        yearOfBirthSelect.selectOption(year);
+        calendarDateOfBirth.$(byText(day)).click();
     }
 
     public void setSubjectsInputPlaceholder(String subject){
-        subjectsInputPlaceholder.setValue(subject).pressEnter();
-    }
+        subjectsInput.setValue(subject).pressEnter();}
 
     public void setHobbiesCheckBoxMusic(){
-        hobbiesCheckBoxMusic.click();
-    }
+        hobbiesCheckBoxMusic.click();}
 
     public void setHobbiesCheckBoxSports(){
-        hobbiesCheckBoxSports.click();
-    }
+        hobbiesCheckBoxSports.click();}
 
     public void setHobbiesCheckBoxReading(){
-        hobbiesCheckBoxReading.click();
-    }
+        hobbiesCheckBoxReading.click();}
 
     public void setCurrentAddressPlaceholder(String address){
-        currentAddressPlaceholder.setValue(address);
-    }
-
+        currentAddressInput.setValue(address);}
 
     public void searchState (String state){
         selectState.click();
         stateCityWrapper.$(byText(state)).click();
-
     }
 
     public void searchCity(String city){
         selectCity.click();
         stateCityWrapper.$(byText(city)).click();
-
     }
 
-    public void confirmInput(){
-        submitButton.click();
-    }
+    public void confirmInput(){submitButton.click();}
 
 }

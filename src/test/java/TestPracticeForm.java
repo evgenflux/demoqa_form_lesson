@@ -2,21 +2,31 @@ import org.junit.jupiter.api.Test;
 
 
 public class TestPracticeForm extends TestBase{
+
   PagePracticeForm pagePracticeForm = new PagePracticeForm();
+
+  @Override
+  protected String getPagePath(){
+    return "/automation-practice-form";
+  }
 
 
   @Test
   void checkPositiveRequiredElement(){
     pagePracticeForm.setRequiredElement("Bob","Anderson","5343434244");
     pagePracticeForm.confirmInput();
-    pagePracticeForm.checkValidResult();
+    pagePracticeForm.checkValidResult(
+            "Thanks for submitting the form",
+            "Bob Anderson",
+            "Male",
+            "5343434244");
   }
 
   @Test
   void checkPositiveAllElement(){
     pagePracticeForm.setRequiredElement("Bob","Anderson","5343434244");
     pagePracticeForm.setUserEmailPlaceholder("bvc@google.com");
-    pagePracticeForm.setBirthday();
+    pagePracticeForm.setBirthday("January","1992","1");
     pagePracticeForm.setSubjectsInputPlaceholder("Computer Science");
     pagePracticeForm.setHobbiesCheckBoxMusic();
     pagePracticeForm.setHobbiesCheckBoxSports();
@@ -25,7 +35,9 @@ public class TestPracticeForm extends TestBase{
     pagePracticeForm.searchState("NCR");
     pagePracticeForm.searchCity("Delhi");
     pagePracticeForm.confirmInput();
-    pagePracticeForm.checkValidResult();
+    pagePracticeForm.checkValidResult("Thanks for submitting the form", "Bob Anderson",
+            "bvc@google.com", "5343434244", "01 January,1992", "Computer Science","Music, Sports, Reading", "Male",
+            "Washington", "NCR Delhi");
   }
 
   @Test
@@ -67,7 +79,7 @@ public class TestPracticeForm extends TestBase{
   @Test
   void checkNegativeAllRequiredElementIsEmpty(){
     pagePracticeForm.setUserEmailPlaceholder("bvc@google.com");
-    pagePracticeForm.setBirthday();
+    pagePracticeForm.setBirthday("January","1992","1");
     pagePracticeForm.setSubjectsInputPlaceholder("Computer Science");
     pagePracticeForm.setHobbiesCheckBoxMusic();
     pagePracticeForm.setHobbiesCheckBoxSports();

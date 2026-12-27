@@ -2,13 +2,12 @@ import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-
-
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
 
-public class TestBase {
+public abstract class TestBase {
 
+    protected abstract String getPagePath();
 
     @BeforeAll
     static void beforeAll(){
@@ -20,11 +19,13 @@ public class TestBase {
 
     @BeforeEach
     void beforeEach(){
-        open("/automation-practice-form");
+        open(getPagePath());
     }
 
+
+
     @AfterEach
-    void AfterEach(){
+    void afterEach(){
         closeWebDriver();
     }
 }
