@@ -1,8 +1,8 @@
+package pageobject;
+
 import org.junit.jupiter.api.Test;
 
-
-public class TestPracticeForm extends TestBase{
-
+public class TestPracticeForm extends TestBase {
   PagePracticeForm pagePracticeForm = new PagePracticeForm();
 
   @Override
@@ -10,16 +10,13 @@ public class TestPracticeForm extends TestBase{
     return "/automation-practice-form";
   }
 
-
   @Test
   void checkPositiveRequiredElement(){
     pagePracticeForm.setRequiredElement("Bob","Anderson","5343434244");
     pagePracticeForm.confirmInput();
     pagePracticeForm.checkValidResult(
             "Thanks for submitting the form",
-            "Bob Anderson",
-            "Male",
-            "5343434244");
+            "Bob Anderson", "Male", "5343434244");
   }
 
   @Test
@@ -35,9 +32,8 @@ public class TestPracticeForm extends TestBase{
     pagePracticeForm.searchState("NCR");
     pagePracticeForm.searchCity("Delhi");
     pagePracticeForm.confirmInput();
-    pagePracticeForm.checkValidResult("Thanks for submitting the form", "Bob Anderson",
-            "bvc@google.com", "5343434244", "01 January,1992", "Computer Science","Music, Sports, Reading", "Male",
-            "Washington", "NCR Delhi");
+    pagePracticeForm.checkValidResult("Thanks for submitting the form", "Bob Anderson", "bvc@google.com",
+            "5343434244", "01 January,1992", "Computer Science","Music, Sports, Reading", "Male", "Washington", "NCR Delhi");
   }
 
   @Test
@@ -93,5 +89,4 @@ public class TestPracticeForm extends TestBase{
     pagePracticeForm.checkInvalidResultSurname();
     pagePracticeForm.checkInvalidResultMobileTelephone();
   }
-
 }

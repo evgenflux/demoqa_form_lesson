@@ -1,3 +1,4 @@
+package pageobject;
 import com.codeborne.selenide.SelenideElement;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -66,28 +67,36 @@ public class PagePracticeForm {
 
     public void checkInvalidResultGender(){
         checkFormIsNotSubmitted();
-        $("[name=gender]:invalid").should(exist);}
+        $("[name=gender]:invalid").should(exist);
+    }
 
     public void setName(String name){
-        firstNameInput.setValue(name);}
+        firstNameInput.setValue(name);
+    }
 
     public void setSurname(String surname){
-        lastNameInput.setValue(surname);}
+        lastNameInput.setValue(surname);
+    }
 
     public void setGenderMale(){
-        genderSelectorMale.click();}
+        genderSelectorMale.click();
+    }
 
     public void setGenderFemale(){
-        genderSelectorFemale.click();}
+        genderSelectorFemale.click();
+    }
 
     public void setGenderSelectorOther(){
-        genderSelectorOther.click();}
+        genderSelectorOther.click();
+    }
 
     public void setMobileNumber(String mobileNumber){
-        mobileNumberInput.setValue(mobileNumber);}
+        mobileNumberInput.setValue(mobileNumber);
+    }
 
     public void setUserEmailPlaceholder(String email){
-        userEmailInput.setValue(email);}
+        userEmailInput.setValue(email);
+    }
 
     public void setBirthday(String month,String year, String day){
         dateOfBirthInput.click();
@@ -98,19 +107,24 @@ public class PagePracticeForm {
     }
 
     public void setSubjectsInputPlaceholder(String subject){
-        subjectsInput.setValue(subject).pressEnter();}
+        subjectsInput.setValue(subject).pressEnter();
+    }
 
     public void setHobbiesCheckBoxMusic(){
-        hobbiesCheckBoxMusic.click();}
+        hobbiesCheckBoxMusic.click();
+    }
 
     public void setHobbiesCheckBoxSports(){
-        hobbiesCheckBoxSports.click();}
+        hobbiesCheckBoxSports.click();
+    }
 
     public void setHobbiesCheckBoxReading(){
-        hobbiesCheckBoxReading.click();}
+        hobbiesCheckBoxReading.click();
+    }
 
     public void setCurrentAddressPlaceholder(String address){
-        currentAddressInput.setValue(address);}
+        currentAddressInput.setValue(address);
+    }
 
     public void searchState (String state){
         selectState.click();
@@ -122,6 +136,6 @@ public class PagePracticeForm {
         stateCityWrapper.$(byText(city)).click();
     }
 
-    public void confirmInput(){submitButton.click();}
-
+    public void confirmInput(){submitButton.click();
+    }
 }

@@ -1,12 +1,12 @@
+package pageobject;
 import org.junit.jupiter.api.Test;
-public class TestTextBoxForm extends TestBase{
+public class TestTextBoxForm extends TestBase {
 
-    TextBoxForm textBoxForm = new TextBoxForm();
+    PageTextBoxForm textBoxForm = new PageTextBoxForm();
     @Override
     protected String getPagePath() {
         return "/text-box";
     }
-
 
     @Test
     void checkFormWithAllParameters(){
@@ -44,7 +44,6 @@ public class TestTextBoxForm extends TestBase{
         textBoxForm.setFullUserName("Bill Murray");
         textBoxForm.confirmChanges();
         textBoxForm.checkOutputUserName("Bill Murray");
-
     }
 
     @Test
@@ -52,7 +51,6 @@ public class TestTextBoxForm extends TestBase{
         textBoxForm.setCurrentAddress("New York");
         textBoxForm.confirmChanges();
         textBoxForm.checkOutputCurrentAddress("New York");
-
     }
 
     @Test
@@ -62,6 +60,4 @@ public class TestTextBoxForm extends TestBase{
         textBoxForm.confirmChanges();
         textBoxForm.checkInvalidEmail();
     }
-
-
 }

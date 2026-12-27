@@ -1,11 +1,10 @@
+package pageobject;
 import com.codeborne.selenide.SelenideElement;
-
 import static com.codeborne.selenide.Condition.cssClass;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 
-public class TextBoxForm {
-
+public class PageTextBoxForm {
     private final SelenideElement fullUserName = $("#userName");
     private final SelenideElement userEmail = $("#userEmail");
     private final SelenideElement currentAddress = $("#currentAddress");
@@ -37,7 +36,6 @@ public class TextBoxForm {
     public void checkInvalidEmail(){
         userEmail.shouldHave(cssClass("field-error"));
     }
-
 
     public void setFullUserName(String name){
         fullUserName.setValue(name);
