@@ -13,10 +13,10 @@ public class TestPracticeForm extends TestBase {
   @Test
   void checkPositiveRequiredElement(){
     pagePracticeForm.setRequiredElement("Bob","Anderson","5343434244");
+    pagePracticeForm.setBirthday("December","1992","28");
     pagePracticeForm.confirmInput();
-    pagePracticeForm.checkValidResult(
-            "Thanks for submitting the form",
-            "Bob Anderson", "Male", "5343434244");
+    pagePracticeForm.checkValidResult("Thanks for submitting the form", "Student Name Bob Anderson", "Student Email",
+            "Gender Male", "Mobile 5343434244", "Date of Birth 28 December,1992", "Subjects", "Hobbies", "Picture", "Address", "State and City");
   }
 
   @Test
@@ -32,8 +32,9 @@ public class TestPracticeForm extends TestBase {
     pagePracticeForm.searchState("NCR");
     pagePracticeForm.searchCity("Delhi");
     pagePracticeForm.confirmInput();
-    pagePracticeForm.checkValidResult("Thanks for submitting the form", "Bob Anderson", "bvc@google.com",
-            "5343434244", "01 January,1992", "Computer Science","Music, Sports, Reading", "Male", "Washington", "NCR Delhi");
+    pagePracticeForm.checkValidResult("Thanks for submitting the form","Student Name Bob Anderson","Student Email bvc@google.com",
+            "Gender Male", "Mobile 5343434244", "Date of Birth 01 January,1992","Subjects Computer Science", "Hobbies Music, Sports, Reading",
+            "Picture", "Address Washington", "State and City NCR Delhi");
   }
 
   @Test
@@ -42,6 +43,7 @@ public class TestPracticeForm extends TestBase {
     pagePracticeForm.setGenderFemale();
     pagePracticeForm.setMobileNumber("5343434244");
     pagePracticeForm.confirmInput();
+    pagePracticeForm.checkInvalidResultModalContent();
     pagePracticeForm.checkInvalidResultName();
   }
 
@@ -51,6 +53,7 @@ public class TestPracticeForm extends TestBase {
     pagePracticeForm.setGenderFemale();
     pagePracticeForm.setMobileNumber("5343434244");
     pagePracticeForm.confirmInput();
+    pagePracticeForm.checkInvalidResultModalContent();
     pagePracticeForm.checkInvalidResultSurname();
   }
 
@@ -60,6 +63,7 @@ public class TestPracticeForm extends TestBase {
     pagePracticeForm.setSurname("Anderson");
     pagePracticeForm.setGenderSelectorOther();
     pagePracticeForm.confirmInput();
+    pagePracticeForm.checkInvalidResultModalContent();
     pagePracticeForm.checkInvalidResultMobileTelephone();
   }
 
@@ -69,6 +73,7 @@ public class TestPracticeForm extends TestBase {
     pagePracticeForm.setSurname("Anderson");
     pagePracticeForm.setMobileNumber("5343434244");
     pagePracticeForm.confirmInput();
+    pagePracticeForm.checkInvalidResultModalContent();
     pagePracticeForm.checkInvalidResultGender();
   }
 
@@ -84,6 +89,7 @@ public class TestPracticeForm extends TestBase {
     pagePracticeForm.searchState("NCR");
     pagePracticeForm.searchCity("Delhi");
     pagePracticeForm.confirmInput();
+    pagePracticeForm.checkInvalidResultModalContent();
     pagePracticeForm.checkInvalidResultGender();
     pagePracticeForm.checkInvalidResultName();
     pagePracticeForm.checkInvalidResultSurname();

@@ -65,6 +65,7 @@ public class PracticeFormTest extends BaseTest{
         $(".react-datepicker__year-select").selectOption("1990");
         $(".react-datepicker__month-container").$(byText("5")).click();
         $("#submit").click();
+        $(".modal-content").shouldNot(exist);
         $("#userForm").shouldHave(cssClass("was-validated"));
         $("#firstName:invalid").should(exist);
     }
@@ -80,6 +81,7 @@ public class PracticeFormTest extends BaseTest{
         $(".react-datepicker__year-select").selectOption("1990");
         $(".react-datepicker__month-container").$(byText("5")).click();
         $("#submit").click();
+        $(".modal-content").shouldNot(exist);
         $("#userForm").shouldHave(cssClass("was-validated"));
         $("#lastName:invalid").should(exist);
     }
@@ -95,6 +97,7 @@ public class PracticeFormTest extends BaseTest{
         $(".react-datepicker__year-select").selectOption("1990");
         $(".react-datepicker__month-container").$(byText("5")).click();
         $("#submit").click();
+        $(".modal-content").shouldNot(exist);
         $("#userForm").shouldHave(cssClass("was-validated"));
         $("#userNumber:invalid").should(exist);
     }
@@ -110,6 +113,7 @@ public class PracticeFormTest extends BaseTest{
         $(".react-datepicker__year-select").selectOption("1990");
         $(".react-datepicker__month-container").$(byText("5")).click();
         $("#submit").click();
+        $(".modal-content").shouldNot(exist);
         $("#userForm").shouldHave(cssClass("was-validated"));
         $("[name=gender]:invalid").should(exist);
     }
@@ -128,6 +132,7 @@ public class PracticeFormTest extends BaseTest{
         $("#city").click();
         $("#stateCity-wrapper").$(byText("Delhi")).click();
         $("#submit").click();
+        $(".modal-content").shouldNot(exist);
         $("#userForm").shouldHave(cssClass("was-validated"));
         $("#firstName:invalid").should(exist);
         $("#lastName:invalid").should(exist);

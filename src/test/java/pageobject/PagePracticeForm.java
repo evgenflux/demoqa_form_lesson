@@ -1,8 +1,11 @@
 package pageobject;
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
+import static com.codeborne.selenide.CollectionCondition.texts;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
 
 public class PagePracticeForm {
     private final SelenideElement firstNameInput = $("#firstName");
@@ -27,7 +30,7 @@ public class PagePracticeForm {
     private final SelenideElement submitButton = $("#submit");
     private final SelenideElement modalContentWindow = $(".modal-content");
     private final SelenideElement exampleModalTittle = $("#example-modal-sizes-title-lg");
-    private final SelenideElement modalBody = $(".modal-body");
+    private final ElementsCollection modalBody = $$(".modal-body tbody tr");
 
 
     public void setRequiredElement(String name, String surname,String mobileNumber){
@@ -37,13 +40,14 @@ public class PagePracticeForm {
         setMobileNumber(mobileNumber);
     }
 
-
-    public void checkValidResult(String modalTittle, String... fields){
+    public void checkValidResult(String modalTittle, String... expectedRows){
         modalContentWindow.shouldBe(visible);
         exampleModalTittle.shouldHave(text(modalTittle));
-        for(String field : fields){
-            modalBody.shouldHave(text(field));
-        }
+            modalBody.shouldHave(texts(expectedRows));
+    }
+
+    public void checkInvalidResultModalContent(){
+        modalContentWindow.shouldNot(exist);
     }
 
     public void checkFormIsNotSubmitted(){

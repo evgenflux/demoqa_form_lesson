@@ -13,12 +13,12 @@ public class TestTextBoxForm extends TestBase {
         textBoxForm.setFullUserName("Bill Murray");
         textBoxForm.setUserEmail("bvc@google.com");
         textBoxForm.setCurrentAddress("New York");
-        textBoxForm.setPermanentAddress("New York");
+        textBoxForm.setPermanentAddress("New York City");
         textBoxForm.confirmChanges();
         textBoxForm.checkOutputUserName("Bill Murray");
         textBoxForm.checkOutputUserEmail("bvc@google.com");
         textBoxForm.checkOutputCurrentAddress("New York");
-        textBoxForm.checkPermanentAddress("New York");
+        textBoxForm.checkPermanentAddress("New York City");
     }
 
     @Test
@@ -33,10 +33,10 @@ public class TestTextBoxForm extends TestBase {
     @Test
     void checkFormCurrentAndPermanentAddress(){
         textBoxForm.setCurrentAddress("New York");
-        textBoxForm.setPermanentAddress("New York");
+        textBoxForm.setPermanentAddress("New York City");
         textBoxForm.confirmChanges();
         textBoxForm.checkOutputCurrentAddress("New York");
-        textBoxForm.checkPermanentAddress("New York");
+        textBoxForm.checkPermanentAddress("New York City");
     }
 
     @Test
