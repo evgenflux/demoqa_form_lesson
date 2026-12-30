@@ -22,6 +22,7 @@ public class PracticeFormTest extends BaseTest{
         $("#hobbies-checkbox-1").click();
         $("#hobbies-checkbox-2").click();
         $("#hobbies-checkbox-3").click();
+        $("#uploadPicture").uploadFromClasspath("images.jpg");
         $("#currentAddress").setValue("Washington");
         $("#state").click();
         $("#stateCity-wrapper").$(byText("NCR")).click();
